@@ -9,11 +9,10 @@ jobs:
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install -r app/requirements.txt pytest
-      - run: pytest -q
+      - name: Installer les dépendances et lancer les tests
+        run: |
+          python3 -m pip install --user -r app/requirements.txt pytest
+          python3 -m pytest -q
 
   deploy:                     # CD : exécuteur installé sur l'instance EC2, droits = rôle de l'instance
     needs: test
