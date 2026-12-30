@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Installer les dépendances et lancer les tests
         run: |
+          python3 -m ensurepip --upgrade || sudo dnf install -y python3-pip
           python3 -m pip install --user -r app/requirements.txt pytest
           python3 -m pytest -q
 
