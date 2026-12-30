@@ -45,3 +45,4 @@ jobs:
             sleep 3
           done
           echo "Le service ne répond pas avec la version attendue"; exit 1
+
