@@ -3,38 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LLM Lab 5DS </title>
+<title>Assistant Doc Tech · Git, Docker, FastAPI</title>
 <style>
-  :root { color-scheme: light dark; --bord: #8884; --accent: #2563eb; }
+  :root {
+    --bg: #f6f4ef;
+    --bg-panel: #fbfaf7;
+    --fg: #30322e;
+    --fg-dim: #8a8678;
+    --bord: #e4e0d4;
+    --accent: #3b6e63;
+    --accent-soft: #e4ede9;
+    --user: #eceae1;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
-  header { padding: 12px 16px; border-bottom: 1px solid var(--bord); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  header h1 { font-size: 18px; margin: 0; flex: 1; }
-  #etat { font-size: 13px; opacity: .8; }
-  #code { width: 150px; }
-  main { flex: 1; overflow-y: auto; padding: 16px; max-width: 800px; width: 100%; margin: 0 auto; }
-  .msg { padding: 10px 14px; border-radius: 12px; margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .user { background: var(--accent); color: #fff; margin-left: 15%; }
-  .assistant { border: 1px solid var(--bord); margin-right: 15%; }
-  .mesure { font-size: 12px; opacity: .7; margin: -4px 0 8px 4px; }
-  .sources { font-size: 12px; opacity: .85; margin: -4px 0 8px 4px; }
-  .sources span { border-bottom: 1px dotted currentColor; cursor: help; margin-right: 10px; }
-  form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--bord); max-width: 800px; width: 100%; margin: 0 auto; }
-  textarea, input { font: inherit; padding: 8px 10px; border: 1px solid var(--bord); border-radius: 8px; background: transparent; color: inherit; }
-  textarea { flex: 1; resize: none; height: 46px; }
-  button { font: inherit; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: default; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--bord);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--bg-panel);
+  }
+  header h1 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+    color: var(--fg);
+  }
+  #etat {
+    font: 12px/1.4 ui-monospace, Menlo, monospace;
+    color: var(--fg-dim);
+    white-space: nowrap;
+  }
+  #code {
+    width: 150px;
+    background: #fff;
+    border: 1px solid var(--bord);
+    color: var(--fg);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font: 14px system-ui, sans-serif;
+  }
+  #code:focus { outline: none; border-color: var(--accent); }
+
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 24px 12px;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .msg {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin: 0 0 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 15.5px;
+  }
+  .msg.user {
+    background: var(--user);
+    margin-left: 18%;
+    color: var(--fg);
+  }
+  .msg.assistant {
+    background: var(--accent-soft);
+    margin-right: 18%;
+    border-left: 3px solid var(--accent);
+    border-radius: 4px 10px 10px 4px;
+  }
+
+  .mesure {
+    font: 11px/1.4 ui-monospace, Menlo, monospace;
+    color: var(--fg-dim);
+    margin: 0 0 18px 20px;
+  }
+  .sources {
+    font: 12px/1.9 system-ui, sans-serif;
+    color: var(--fg-dim);
+    margin: 0 0 18px 20px;
+  }
+  .sources span {
+    border-bottom: 1px dotted var(--accent);
+    cursor: help;
+    margin-right: 12px;
+    color: var(--accent);
+  }
+
+  form {
+    display: flex;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--bord);
+    background: var(--bg-panel);
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  textarea {
+    flex: 1;
+    resize: none;
+    height: 46px;
+    font: 15px system-ui, sans-serif;
+    padding: 11px 14px;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--fg);
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  textarea::placeholder { color: var(--fg-dim); }
+
+  button {
+    font: 15px system-ui, sans-serif;
+    font-weight: 600;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fdfdfb;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: #325e54; }
+  button:disabled { opacity: .4; cursor: default; }
 </style>
 </head>
 <body>
 <header>
-  <h1> ChatBOT Polytech Abdallah Khemais</h1>
+  <h1>Assistant Doc Tech</h1>
   <span id="etat">connexion…</span>
   <input id="code" type="password" placeholder="Code d'accès" autocomplete="off">
 </header>
 <main id="fil"></main>
 <form id="saisie">
-  <textarea id="question" placeholder="Posez une question…" required></textarea>
+  <textarea id="question" placeholder="Une question sur Git, Docker ou FastAPI…" required></textarea>
   <button id="envoyer">Envoyer</button>
 </form>
 <script>
