@@ -6,6 +6,7 @@ import httpx
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
+from typing import Optional
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://ollama:11434")
 MODEL = os.environ.get("MODEL", "llama3.2:3b")
@@ -28,7 +29,7 @@ logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 class Conversation(BaseModel):
     messages: list[dict]
-    rag: bool | None = None          # None : réglage du serveur ; False : sans recherche (comparaison)
+    rag: Optional[bool] = None          # None : réglage du serveur ; False : sans recherche (comparaison)
 
 
 async def flux_ollama(messages):
