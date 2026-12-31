@@ -1,4 +1,5 @@
 """API du lab : relaie la conversation vers Ollama et sert l'interface web."""
+from __future__ import annotations
 import asyncio, json, logging, math, os, time
 from contextlib import asynccontextmanager
 import httpx
